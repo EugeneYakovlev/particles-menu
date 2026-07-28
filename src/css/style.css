@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+
+body {
+  @apply antialiased;
+}
+
+.menu {
+  .menu__item {
+    @apply text-[48px];
+
+    &:hover {
+      background: linear-gradient(-360deg,
+          #ac552c 20%,
+          #fc7d4b 44%,
+          #ac552c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+   #menu-particles-container {
+    @apply opacity-0;
+  }
+
+  #menu-particles-element {
+    @apply h-screen w-screen;
+  }
+
+  .menu-trigger {
+    @apply w-14 h-14;
+    @apply border border-white/20 rounded-full;
+
+    .line {
+      transform: translate(0px, 4px) rotate(-45deg);
+      & + .line {
+        @apply w-6;
+        transform: translate(-4px, -4px) rotate(45deg);
+      }
+    }
+  }
+}
