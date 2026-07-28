@@ -2,7 +2,7 @@
 
 A menu where each item is backed by a WebGL particle cloud: hovering a link morphs the point cloud from one image into another, instead of a plain image crossfade.
 
-[Live](https://github.com/EugeneYakovlev/particles-menu)
+[Live](https://eugeneyakovlev.github.io/particles-menu/)
 
 ## How it works
 
