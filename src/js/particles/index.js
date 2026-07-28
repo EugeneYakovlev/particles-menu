@@ -52,17 +52,33 @@ export default class Particles {
       transparent: true
     })
     this.mesh = null
+    this.mouse = { x: 0, y: 0 }
 
     // bind events
     this.render = this.render.bind(this)
+    this.onMouseMove = this.onMouseMove.bind(this)
 
     window.addEventListener('resize', this.resize.bind(this))
+    window.addEventListener('mousemove', this.onMouseMove)
 
     this.init()
   }
 
+  onMouseMove(e) {
+    this.mouse.x = (e.clientX / window.innerWidth) * 2 - 1
+    this.mouse.y = (e.clientY / window.innerHeight) * 2 - 1
+  }
+
   render() {
     this.material.uniforms.time.value = performance.now() / 1000
+
+    if (this.mesh) {
+      const targetY = this.mouse.x * 0.15
+      const targetX = -this.mouse.y * 0.15
+      this.mesh.rotation.y += (targetY - this.mesh.rotation.y) * 0.15
+      this.mesh.rotation.x += (targetX - this.mesh.rotation.x) * 0.15
+    }
+
     render.call(this)
   }
 
