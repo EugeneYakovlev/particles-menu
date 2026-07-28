@@ -46,12 +46,9 @@ const initMenuParticles = () => {
   })
 }
 
-let activeIndex = 0
-
 createWebGlTemplate()
 initMenuParticles()
 
-const menu = document.querySelector('.menu__content')
 const menuItems = document.querySelectorAll('.menu__item')
 
 menuItems.forEach((item, index) => {
@@ -66,14 +63,7 @@ menuItems.forEach((item, index) => {
       })
 
       menuParticles.setActive(true)
-
-      if (menu.classList.contains('particling')) {
-        menuParticles.transitionEnd(index + 1, activeIndex)
-      } else {
-        menuParticles.transitionEnd(index + 1, 0)
-        menu.classList.add('particling')
-      }
-      activeIndex = index + 1
+      menuParticles.transitionEnd(index + 1)
     },
     false
   )
@@ -87,12 +77,9 @@ menuItems.forEach((item, index) => {
       })
       menuParticles.setActive(false)
       e.target.classList.remove('opened')
+
+      menuParticles.transitionEnd(0)
     },
     false
   )
-})
-menu.addEventListener('mouseleave', (e) => {
-  e.target.classList.remove('particling')
-  menuParticles.setActive(false)
-  menuParticles.transitionEnd(0, activeIndex)
 })

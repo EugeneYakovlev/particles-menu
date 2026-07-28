@@ -96,15 +96,24 @@ export default class Particles {
     })
   }
 
-  transitionEnd(curSlide, prevSlide) {
-    this.geometry.attributes.position.array = new Float32Array(
-      this.gallery[prevSlide].positions
+  transitionEnd(curSlide) {
+    const progress = this.material.uniforms.progress.value
+    const position = this.geometry.attributes.position.array
+    const targetPosition = this.geometry.attributes.targetPosition.array
+    const color = this.geometry.attributes.color.array
+    const targetColor = this.geometry.attributes.targetColor.array
+
+    const blendedPositions = position.map(
+      (value, i) => value + (targetPosition[i] - value) * progress
     )
+    const blendedColors = color.map(
+      (value, i) => value + (targetColor[i] - value) * progress
+    )
+
+    this.geometry.attributes.position.array = blendedPositions
     this.geometry.attributes.position.needsUpdate = true
 
-    this.geometry.attributes.color.array = new Float32Array(
-      this.gallery[prevSlide].colors
-    )
+    this.geometry.attributes.color.array = blendedColors
     this.geometry.attributes.color.needsUpdate = true
 
     this.geometry.attributes.targetPosition.array = new Float32Array(
@@ -121,7 +130,7 @@ export default class Particles {
       this.material.uniforms.progress,
       { value: 0 },
       {
-        duration: 0.5,
+        duration: 0.35,
         value: 1,
         onComplete: () => {
           this.geometry.attributes.position.array = new Float32Array(
