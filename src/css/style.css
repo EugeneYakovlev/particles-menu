@@ -2,6 +2,7 @@
 
 body {
   @apply antialiased;
+  font-family: "Outfit", sans-serif;
 }
 
 .menu {

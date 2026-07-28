@@ -87,10 +87,37 @@ const vertex = `
     return sum;
   }
 
-  void main() {
-    vColor = mix(color, targetColor, progress);
+  // cheap per-particle hash so each point gets a stable chaotic waypoint
+  float hash13(vec3 p3) {
+    p3 = fract(p3 * 0.1031);
+    p3 += dot(p3, p3.zyx + 31.32);
+    return fract((p3.x + p3.y) * p3.z);
+  }
 
-    vec3 final = mix(position, targetPosition, progress);
+  vec3 hash33(vec3 p) {
+    return vec3(
+      hash13(p),
+      hash13(p + 19.19),
+      hash13(p + 71.31)
+    ) * 2.0 - 1.0;
+  }
+
+  void main() {
+    vec3 rand = hash33(position * 37.0 + targetPosition * 11.0);
+    vec3 scattered = mix(position, targetPosition, 0.1) + vec3(rand.xy * 0.01, rand.z * 0.0);
+
+    vec3 base;
+    if (progress < 0.5) {
+      float t1 = smoothstep(0.0, 1.0, progress / 0.5);
+      base = mix(position, scattered, t1);
+      vColor = color;
+    } else {
+      float t2 = smoothstep(0.0, 1.0, (progress - 0.5) / 0.5);
+      base = mix(scattered, targetPosition, t2);
+      vColor = mix(color, targetColor, t2);
+    }
+
+    vec3 final = base;
 
     if (noiseStrength > 0.0) {
       float t = time * 0.15;
